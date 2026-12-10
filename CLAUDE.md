@@ -22,6 +22,25 @@ Es, a la vez, el catálogo al que enlazan los demás (véase *Catálogo central 
 Regla de reparto: el concepto se explica en M y su aplicación, con Julia y con Claude Code, se
 practica en L. No duplicar contenidos: enlazar entre unidades.
 
+## Trabajo en varios equipos
+El responsable trabaja en varios Mac (despacho, portátil, casa). GitHub es la fuente de verdad
+del repositorio; cada equipo tiene su clon en `~/Proyectos/resonancia`.
+- **Al empezar.** El hook `SessionStart` (`.claude/hooks/comprobar-sincronizacion.sh`) hace
+  `git fetch` e informa. Si la copia va por detrás, tiene commits sin subir o cambios sin
+  commit, díselo al usuario antes de editar nada y propón cómo resolverlo.
+- **Memoria.** Lo que haya que recordar se escribe en las notas de trabajo de la unidad
+  (`_plan/ESTADO.md` en M, `_pendiente.md` en R), no en la memoria automática de Claude, que es
+  local de cada equipo.
+- **Al cerrar.** Actualiza las notas de la unidad, propón el commit y recuerda que, antes de
+  cambiar de equipo, hace falta el push (que sigue requiriendo petición explícita).
+- **Satélite en iCloud.** Lo que Git no lleva pero debe estar en todos los equipos vive en
+  `iCloud Drive/Claude/resonancia/` y se enlaza desde aquí: `docs/` (apuntes de consulta) y
+  `_bandeja.md` (ideas apuntadas desde el iPhone o el iPad). Al empezar una sesión, si
+  `_bandeja.md` tiene entradas, resúmelas y propón a qué unidad llevarlas; vacía solo las que
+  el usuario dé por tramitadas.
+- **Lo que no sale de su equipo.** `datos/privados/`, `datos/reales/` y `datos/zenodo/` no van a
+  iCloud ni a GitHub; `_capturas/` se regenera con las pruebas.
+
 ## Fuente de verdad
 `temario.yml` define identificadores, títulos, carpetas, prerrequisitos
 y temas de todas las unidades. No inventes unidades ni
@@ -146,9 +165,9 @@ monitorización estructural del responsable. Los demás repositorios docentes y 
    explicar un método, identificando y enlazando el recurso R original.
 
 ## Apuntes de consulta (solo locales)
-- Los PDF de referencia están en `docs/`, dentro de la raíz del proyecto:
-  `/Users/rafamacstudio/Proyectos/resonancia/docs`. Es una carpeta local ignorada
-  por Git, no documentación pública.
+- Los PDF de referencia están en `docs/`, en la raíz del proyecto: un enlace simbólico,
+  ignorado por Git, a `iCloud Drive/Claude/resonancia/docs` (véase «Trabajo en varios
+  equipos»). No es documentación pública.
 - Consulta únicamente los documentos necesarios cuando el usuario lo solicite;
   pide autorización de acceso si corresponde. No se conceden permisos generales
   de lectura de otras carpetas por esta configuración.
